@@ -170,13 +170,16 @@ $('#btnGo').onclick=()=>shooting?stopShoot():empties().length?shoot():develop();
 
 /* ---------- 上傳 ---------- */
 async function decode(b){ const u=URL.createObjectURL(b); try{ const im=new Image(); im.src=u; await im.decode(); return im; }finally{ setTimeout(()=>URL.revokeObjectURL(u),1000); } }
-async function readPhoto(f){ try{ return await decode(f); }catch(e){ if(!/\.hei[cf]$/i.test(f.name)&&!/hei[cf]/i.test(f.type)) throw e; const r=await fetch('/convert',{method:'POST',body:f}); if(!r.ok) throw new Error('heic'); return decode(await r.blob()); } }
+let heicLib=null; // HEIC 解碼器（lib/，在瀏覽器內執行，照片不上傳），用到才載入
+const loadHeic=()=>heicLib??=import('./lib/heic-to.js').catch(e=>{ heicLib=null; throw Object.assign(e,{noLib:true}); });
+async function isHeif(f){ const t=new TextDecoder('latin1').decode(await f.slice(4,12).arrayBuffer()); return /^ftyp(hei|hev|mif1|msf1)/.test(t); } // 看內容，不看副檔名
+async function readPhoto(f){ try{ return await decode(f); }catch(e){ if(!await isHeif(f)) throw e; say(`Converting ${f.name}. The first one takes a little longer.`); const {heicTo}=await loadHeic(); return heicTo({blob:f,type:'bitmap'}); } }
 async function addPhotos(files,at=null){
-  let heic=false; const list=[...files]; if(!list.length||loading||shooting||page!=='ready') return; const room=empties().length, id=run, bad=[]; if(!room&&at===null){ say('Every spot is full. Remove a photo with × first.'); return; }
+  let noLib=false; const list=[...files]; if(!list.length||loading||shooting||page!=='ready') return; const room=empties().length, id=run, bad=[]; if(!room&&at===null){ say('Every spot is full. Remove a photo with × first.'); return; }
   loading=true; picked=null; refresh(); let used=0;
-  for(const f of list){ if(at===null&&!empties().length) break; used++; say(`Loading ${f.name}`); try{ const im=await readPhoto(f); if(id!==run) break; const z=Math.min(1,1600/Math.min(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(im.naturalWidth*z));cv.height=Math.max(1,Math.round(im.naturalHeight*z)); const c=cv.getContext('2d'); c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.imageSmoothingQuality='high';c.drawImage(im,0,0,cv.width,cv.height); photos[at??nextSpot()]=photo(cv,.4); at=nextAt=null; refresh(); }catch(e){ console.warn(e); if(e.message==='heic') heic=true; bad.push(f.name); } }
+  for(const f of list){ if(at===null&&!empties().length) break; used++; say(`Loading ${f.name}`); try{ const im=await readPhoto(f); if(id!==run) break; const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,z=Math.min(1,1600/Math.min(iw,ih)),cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(iw*z));cv.height=Math.max(1,Math.round(ih*z)); const c=cv.getContext('2d'); c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.imageSmoothingQuality='high';c.drawImage(im,0,0,cv.width,cv.height); im.close?.(); photos[at??nextSpot()]=photo(cv,.4); at=nextAt=null; refresh(); }catch(e){ console.warn(e); if(e?.noLib) noLib=true; bad.push(f.name); } }
   loading=false; if(id!==run){ refresh(); return; }
-  const over=list.length-used, n=empties().length; say([bad.length?`Could not open ${bad.join(', ')}.${heic?' Save it as a JPG first, or open this page in Safari.':''}`:'',over?`This card holds ${spots().length} photos, so ${over} did not fit.`:'',n&&!bad.length?`${n} more to go.`:''].filter(Boolean).join(' ')); refresh();
+  const over=list.length-used, n=empties().length; say([bad.length?`Could not open ${bad.join(', ')}.${noLib?' The HEIC converter did not load. Check your connection and try again.':''}`:'',over?`This card holds ${spots().length} photos, so ${over} did not fit.`:'',n&&!bad.length?`${n} more to go.`:''].filter(Boolean).join(' ')); refresh();
 }
 document.querySelectorAll('.up').forEach(b=>b.onclick=()=>$('#file').click());
 $('#file').onchange=e=>{ addPhotos(e.target.files); e.target.value=''; };
