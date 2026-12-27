@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holiday Photo Booth</title>
+<meta name="description" content="A hand drawn Christmas photo booth. Take photos or upload your own, then save the card.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23b33a2e' stroke='%23241816' stroke-width='3'/%3E%3Cpath d='M10 10h12v14H10z' fill='%233f7d4c' stroke='%23241816' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=13">
+</head>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<main class="app">
+  <header class="top">
+    <ol class="steps" aria-label="Steps"><li data-step="card">Card</li><li data-step="ready">Photos</li><li data-step="print">Print</li></ol>
+    <div class="tools"><button class="link" id="btnHome">Start over</button><button class="link" id="btnSound" aria-pressed="true">Sound on</button></div>
+  </header>
+
+  <section class="page home" data-for="home">
+    <svg id="booth" viewBox="0 0 640 560" role="img" aria-label="A hand drawn red photo booth with green curtains, a Christmas tree, presents and a snowman">
+      <ellipse cx="330" cy="520" rx="290" ry="16" fill="#e2dcd8"/>
+      <g filter="url(#rough)" stroke="#241816" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M96 520v-34h26v34z" fill="#7d5a38"/>
+        <path d="M108 232l48 88h-24l42 76h-26l46 92H22l46-92H42l42-76H60z" fill="#3f7d4c"/>
+        <path d="M108 196l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#e8b84a" stroke-width="5"/>
+        <g stroke-width="4"><circle cx="96" cy="340" r="9" fill="#b33a2e"/><circle cx="128" cy="376" r="9" fill="#e8b84a"/><circle cx="82" cy="424" r="9" fill="#e8b84a"/><circle cx="140" cy="452" r="9" fill="#b33a2e"/></g>
+        <path d="M232 500v22h28v-22M400 500v22h28v-22" fill="#241816"/>
+        <rect x="212" y="110" width="236" height="394" rx="12" fill="#b33a2e"/>
+        <rect x="238" y="156" width="184" height="310" fill="#4a3530"/>
+        <path d="M306 466v-46h48v46M296 418h68" fill="#e8b84a"/>
+        <g class="curtain l"><path d="M238 156h94v292q-14 14-26 2t-24 4-24-4-20 4z" fill="#3f7d4c"/><path d="M262 166v274M286 166v270M310 166v272" fill="none" stroke="#2c5d38" stroke-width="4"/></g>
+        <g class="curtain r"><path d="M422 156h-94v292q14 14 26 2t24 4 24-4 20 4z" fill="#3f7d4c"/><path d="M398 166v274M374 166v270M350 166v272" fill="none" stroke="#2c5d38" stroke-width="4"/></g>
+        <rect x="186" y="34" width="288" height="92" rx="16" fill="#fffaf0"/>
+        <path d="M200 34q22 26 44 0 22 26 44 0 22 26 44 0 22 26 44 0 22 26 44 0 20 26 42 0" fill="none" stroke-width="4"/>
+        <g stroke-width="4"><circle cx="222" cy="52" r="7" fill="#e8b84a"/><circle cx="266" cy="52" r="7" fill="#b33a2e"/><circle cx="310" cy="52" r="7" fill="#e8b84a"/><circle cx="354" cy="52" r="7" fill="#3f7d4c"/><circle cx="398" cy="52" r="7" fill="#e8b84a"/><circle cx="440" cy="52" r="7" fill="#b33a2e"/></g>
+        <path d="M548 520a48 48 0 1 0-1 0z" fill="#fff"/><circle cx="548" cy="398" r="34" fill="#fff"/>
+        <path d="M518 376h60M528 374v-36h40v36" fill="#241816"/><path d="M530 364h36" stroke="#b33a2e" stroke-width="8"/>
+        <path d="M520 424q28 16 56 0l2 14q-12 8-22 8l8 34-18 2-4-34q-14 0-24-8z" fill="#b33a2e" stroke-width="5"/>
+        <path d="M548 400l26 6-26 5z" fill="#d9772b" stroke-width="3"/><circle cx="537" cy="392" r="2"/><circle cx="560" cy="392" r="2"/>
+        <rect x="150" y="470" width="54" height="50" fill="#e8b84a" stroke-width="5"/><path d="M177 470v50M150 490h54" stroke="#b33a2e" stroke-width="7"/><path d="M177 468q-24-26-26-8t26 8q24-26 26-8t-26 8z" fill="#b33a2e" stroke-width="4"/>
+        <g fill="#fff" stroke-width="3.5"><circle cx="40" cy="60" r="6"/><circle cx="128" cy="110" r="5"/><circle cx="70" cy="160" r="5"/><circle cx="520" cy="70" r="6"/><circle cx="596" cy="140" r="5"/><circle cx="500" cy="190" r="5"/><circle cx="584" cy="270" r="6"/><circle cx="168" cy="190" r="5"/></g>
+      </g>
+      <text x="330" y="108" text-anchor="middle" class="signtext">Photo Booth</text>
+    </svg>
+    <h1>Merry little photo booth</h1>
+    <button class="btn red" id="btnEnter">Come in</button>
+  </section>
+
+  <section class="page card" data-for="card">
+    <div class="head"><h2>Pick a card</h2><p>Your photos go in the white boxes.</p></div>
+    <div class="frame"><div class="screen chooser">
+      <button class="arrow" id="prev" aria-label="Previous card"><svg viewBox="0 0 24 24"><path d="M16 3L6 12l10 9"/></svg></button>
+      <div class="previewbox"><canvas id="preview"></canvas></div>
+      <button class="arrow" id="next" aria-label="Next card"><svg viewBox="0 0 24 24"><path d="M8 3l10 9-10 9"/></svg></button>
+    </div></div>
+    <div class="side"><p class="name" id="cardName" aria-live="polite"></p><p class="muted" id="cardInfo"></p><button class="btn red" id="btnUse">Use this card</button></div>
+  </section>
+
+  <section class="page ready" data-for="ready">
+    <div class="head"><h2 id="readyTitle">Get ready</h2><p id="readyText">Take photos here, upload your own, or mix both.</p></div>
+    <div class="frame"><div class="screen finder" id="finder">
+      <video id="video" playsinline muted></video><div class="guide" id="guide"></div>
+      <div class="count" id="count" aria-live="assertive"></div>
+      <div class="choices" id="choices">
+        <button class="btn" id="btnCam">Take photos <svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        <button class="btn up">Upload photos <svg viewBox="0 0 24 24"><path d="M12 17V4M6 10l6-6 6 6M4 21h16"/></svg></button>
+      </div>
+    </div></div>
+    <div class="side">
+      <div class="slots" id="slots"></div>
+      <p class="muted hint" id="slotHint"></p>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="go"><button id="btnGo" aria-labelledby="goLabel"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><span id="goLabel">Start</span></div>
+      <p class="lamp" id="lamp">Camera off</p>
+      <div class="opts" id="opts">
+        <label>Camera <select id="camSel"></select></label>
+        <label>Timer <select id="timer"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="10">10 seconds</option></select></label>
+        <label class="check"><input type="checkbox" id="mirror" checked> Mirror view</label>
+      </div>
+      <div class="links"><button class="link up" id="upMore">Upload photos</button> <button class="link" id="btnStop">Turn camera off</button> <button class="link" id="btnBack">Change card</button></div>
+    </div>
+  </section>
+
+  <section class="page print" data-for="print">
+    <div class="head"><h2 id="printTitle">Printing...</h2><p id="printText">Your card is on its way.</p></div>
+    <div class="machine"><div class="mouth"><i></i></div><div class="tray"><canvas id="paper"></canvas><i id="mark" hidden></i></div><div class="lip"></div></div>
+    <div class="side" id="after">
+      <label>Message <input id="caption" type="text" maxlength="24" autocomplete="off" value="Merry Christmas"></label>
+      <div class="tones" id="tones" role="group" aria-label="Photo colour"></div>
+      <p class="muted" id="editHint"></p>
+      <button class="btn red" id="btnSave">Save picture</button>
+      <button class="btn" id="btnPrint">Print</button>
+      <button class="link" id="btnEdit">Change photos</button>
+    </div>
+  </section>
+</main>
+<div id="flash"></div>
+<input type="file" id="file" accept="image/*,.heic,.heif" multiple hidden>
+<img id="printImg" alt="">
+<script src="app.js?v=14"></script>
+</body>
+</html>
